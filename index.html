@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>“开玩笑而已”——这句话，我听了三年</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 基础 ============ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --paper:#FBF6EF;
+  --paper2:#F4EBDD;
+  --ink:#33291F;
+  --sub:#6E5E4D;
+  --line:#E8DAC7;
+  --red:#BF5B4E;
+  --red-soft:#EFD9D3;
+  --green:#2F5D57;
+  --green-soft:#DCE8E3;
+  --card:#FFFDF8;
+  --serif:"Noto Serif SC","Songti SC",Georgia,"Source Han Serif SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#EFEEEB;
+  line-height:1.9;
+  font-size:16px;
+  overflow-x:hidden;
+}
+#page{
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(150% 18% at 14% 0%, rgba(168,184,206,.11), rgba(168,184,206,0) 72%),
+    radial-gradient(120% 16% at 88% 2%, rgba(196,176,164,.09), rgba(196,176,164,0) 74%),
+    linear-gradient(180deg,
+      #FDFDFB 0%,
+      #FCFBF8 6%,
+      #FBFAF7 11%,
+      #FAF8F5 18%,
+      #F9F7F3 24%,
+      #FAF4EE 30%,
+      #FBF2E9 37%,
+      #FCEFE2 42%,
+      #FDF3E9 50%,
+      #FDF5EE 57%,
+      #FDF7F1 66%,
+      #F8FAFD 72%,
+      #F2F6FC 80%,
+      #F5F8FD 88%,
+      #FBF9F6 94%,
+      #FDFDFB 100%);
+  box-shadow:0 0 60px rgba(120,96,70,.12);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+section{position:relative;z-index:1;padding:0 26px}
+
+/* ============ 进度条 ============ */
+#bar{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,#E4A08F,var(--red));
+  z-index:99;transition:width .12s linear;
+}
+
+/* ============ 滚动动效 ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.19,.9,.22,1),transform .8s cubic-bezier(.19,.9,.22,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ============ 封面 ============ */
+#cover{padding-top:58px;padding-bottom:72px;text-align:center}
+.eyebrow{
+  display:inline-block;
+  font-size:11px;letter-spacing:.28em;
+  color:var(--red);
+  border:1px solid var(--red-soft);
+  border-radius:999px;
+  padding:5px 14px 5px 16px;
+  margin-bottom:26px;
+  background:rgba(255,255,255,.55);
+}
+#cover h1{
+  font-family:var(--serif);
+  font-size:46px;
+  line-height:1.22;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+#cover h1 em{font-style:normal;color:var(--red)}
+.sub{
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--sub);
+  letter-spacing:.06em;
+  margin-top:16px;
+}
+.sub::before{content:"";display:inline-block;width:26px;height:1px;background:#CFBBA2;vertical-align:middle;margin-right:10px}
+.sub::after{content:"";display:inline-block;width:26px;height:1px;background:#CFBBA2;vertical-align:middle;margin-left:10px}
+
+.stage{
+  position:relative;
+  margin:34px auto 0;
+  width:100%;
+}
+.stage img{
+  width:100%;display:block;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 14px 34px rgba(140,108,72,.16);
+}
+
+.scroll-hint{
+  margin-top:36px;
+  font-size:12px;color:#A08D77;letter-spacing:.22em;
+}
+.scroll-hint span{display:block;margin-top:10px;font-size:16px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(7px);opacity:1}}
+
+/* ============ 人物 ============ */
+#cast{padding-top:8px;padding-bottom:56px}
+.cast-title{
+  font-family:var(--serif);font-size:14px;color:var(--sub);
+  text-align:center;letter-spacing:.1em;margin-bottom:26px;
+}
+.person{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 16px;
+  margin-bottom:12px;
+  box-shadow:0 4px 0 rgba(216,199,176,.42);
+}
+.av{
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-color:#fff;
+  border-radius:50%;
+}
+.av-an{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EcD2b48t6o2ZCrxktGFcnjYFnpc")}
+.av-zhi{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OZvGbbbzaoclbSx1Jn0cS3ifnGg")}
+.av-wanzi{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZzS7bMmHooeZhuxXjsbcQpAenge")}
+.av-lin{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HXrabutdNopIRmxuXXUchE0znPf")}
+.person .av{
+  width:56px;height:56px;flex:0 0 56px;
+  border:2.5px solid #fff;
+  box-shadow:0 2px 8px rgba(150,115,80,.18);
+}
+.person .who{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.03em}
+.person .who small{
+  font-family:var(--sans);font-weight:400;font-size:11.5px;
+  color:var(--red);margin-left:7px;letter-spacing:.02em;
+}
+.person p{font-size:13.5px;color:var(--sub);line-height:1.75;margin-top:3px}
+
+/* ============ 章节头 ============ */
+.chap{padding-top:44px;padding-bottom:6px}
+.chap-no{
+  font-family:var(--serif);
+  font-size:12px;letter-spacing:.3em;
+  color:var(--red);
+  display:flex;align-items:center;gap:12px;
+}
+.chap-no::after{content:"";flex:1;height:1px;background:var(--line)}
+.chap h2{
+  font-family:var(--serif);
+  font-size:26px;line-height:1.45;
+  font-weight:700;
+  margin-top:12px;
+  letter-spacing:.01em;
+}
+
+/* ============ 正文 ============ */
+.txt{padding-top:20px}
+.txt p{font-size:15.5px;line-height:2.05;color:#40352A;margin-bottom:16px;letter-spacing:.01em}
+.txt p.soft{color:var(--sub);font-size:14.5px}
+.hl{
+  background:linear-gradient(transparent 62%,var(--red-soft) 62%);
+  padding:0 2px;
+}
+
+/* 大字独白 */
+.solo{
+  font-family:var(--serif);
+  font-size:27px;line-height:1.65;font-weight:700;
+  text-align:center;
+  padding:38px 22px;
+  margin:14px 0;
+  position:relative;
+  color:#2B231B;
+}
+.solo::before,.solo::after{
+  content:"”";font-family:Georgia,serif;font-size:52px;
+  color:var(--red-soft);position:absolute;line-height:1;
+}
+.solo::before{content:"“";top:10px;left:6px}
+.solo::after{bottom:-4px;right:6px}
+.solo small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--sub);font-weight:400;margin-top:16px;letter-spacing:.06em}
+
+/* 细节清单 */
+.facts{
+  display:grid;gap:9px;margin:22px 0 6px;
+}
+.fact{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:14px;color:#4A3E31;line-height:1.85;
+  background:rgba(244,235,221,.55);
+  border-radius:12px;
+  padding:11px 14px;
+}
+.fact b{color:var(--red);font-weight:700;flex:0 0 auto;font-size:12px;padding-top:2px}
+
+/* ============ 对话 ============ */
+.chat{margin:22px 0}
+.msg{display:flex;gap:9px;margin-bottom:13px;align-items:flex-end}
+.msg .av{width:34px;height:34px;flex:0 0 34px;border:2px solid #fff;box-shadow:0 2px 6px rgba(150,115,80,.16)}
+.bub{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:4px 16px 16px 16px;
+  padding:9px 14px;
+  font-size:13.5px;
+  line-height:1.6;
+  display:inline-block;
+  max-width:100%;
+  color:#3A3128;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  box-shadow:0 3px 10px rgba(160,130,95,.07);
+}
+.msg > div{min-width:0;max-width:calc(100% - 43px)}
+.msg.right > div{text-align:right}
+.msg.right{flex-direction:row-reverse}
+.msg.right .bub{
+  border-radius:16px 4px 16px 16px;
+  background:#F3EAE0;
+  border-color:#E3D3BE;
+}
+.msg .nm{font-size:10.5px;color:#B0A08D;letter-spacing:.05em;margin-bottom:3px;display:block}
+.msg.cont{margin-top:-7px}
+.msg.cont .av{visibility:hidden}
+.msg.cont .bub{border-radius:16px}
+.msg.right .nm{text-align:right}
+.msg.narr{justify-content:center;margin:20px 0}
+.msg.narr .bub{
+  background:transparent;border:none;box-shadow:none;
+  font-family:var(--serif);font-size:14px;color:var(--sub);
+  text-align:center;max-width:100%;padding:0 10px;
+}
+
+/* ============ 分幕小签 ============ */
+.act{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.24em;color:#fff;
+  background:var(--red);border-radius:4px;
+  padding:5px 12px;
+  margin-bottom:16px;
+}
+.act.g{background:var(--green)}
+
+/* ============ 普法区 ============ */
+#law{
+  margin-top:56px;
+  padding-top:44px;
+  padding-bottom:30px;
+  background:linear-gradient(180deg,
+    rgba(196,214,236,0) 0%,
+    rgba(196,214,236,.16) 10%,
+    rgba(193,211,235,.28) 30%,
+    rgba(193,211,235,.28) 72%,
+    rgba(196,214,236,.15) 90%,
+    rgba(196,214,236,0) 100%);
+}
+#law .chap-no{color:var(--green)}
+#law .chap-no::after{background:#CFDDD7}
+.note{
+  margin-top:22px;
+  background:rgba(255,255,255,.72);
+  border-left:3px solid var(--green);
+  border-radius:0 12px 12px 0;
+  padding:13px 16px;
+  font-size:13.5px;color:#4B5B57;line-height:1.9;
+}
+details.law{
+  background:#fff;
+  border:1px solid #DCE6E1;
+  border-radius:14px;
+  margin-bottom:11px;
+  overflow:hidden;
+  box-shadow:0 3px 0 rgba(206,221,215,.55);
+  transition:box-shadow .25s;
+}
+details.law[open]{box-shadow:0 8px 22px rgba(47,93,87,.10)}
+details.law summary{
+  list-style:none;
+  cursor:pointer;
+  padding:15px 44px 15px 16px;
+  position:relative;
+  display:block;
+}
+details.law summary::-webkit-details-marker{display:none}
+details.law summary::after{
+  content:"";
+  position:absolute;right:18px;top:50%;
+  width:7px;height:7px;
+  border-right:1.6px solid var(--green);
+  border-bottom:1.6px solid var(--green);
+  transform:translateY(-70%) rotate(45deg);
+  transition:transform .3s;
+  opacity:.7;
+}
+details.law[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.law .idx{
+  font-family:var(--serif);font-size:11px;letter-spacing:.16em;
+  color:var(--green);opacity:.85;
+  display:block;margin-bottom:5px;
+}
+.law .ttl{
+  font-family:var(--serif);font-size:16.5px;font-weight:700;
+  line-height:1.55;color:#26362F;display:block;
+}
+.law .one-liner{
+  display:block;font-size:12.5px;color:#7C8C86;margin-top:5px;line-height:1.6;
+}
+.law .body{
+  padding:0 16px 16px;
+  font-size:13.5px;color:#414F4A;line-height:1.95;
+  border-top:1px dashed #DCE6E1;
+  margin-top:2px;
+  padding-top:13px;
+}
+.law .body p{margin-bottom:10px}
+.law .body p:last-child{margin-bottom:0}
+.law .src{
+  display:block;font-size:11.5px;color:#8FA39C;margin-top:9px;letter-spacing:.02em;
+}
+.law .body strong{color:var(--green)}
+
+/* 五动作 */
+.acts5{display:grid;gap:7px;margin-top:4px}
+.acts5 div{
+  display:flex;gap:9px;font-size:13.5px;line-height:1.8;
+  background:#F5F9F7;border-radius:9px;padding:9px 11px;
+}
+.acts5 span{
+  flex:0 0 18px;height:18px;border-radius:50%;
+  background:var(--green);color:#fff;
+  font-size:10.5px;line-height:18px;text-align:center;
+  margin-top:3px;
+}
+
+/* ============ 结尾 ============ */
+#end{padding-top:56px;padding-bottom:56px;text-align:center}
+#end .solo{font-size:24px;padding:34px 14px}
+#end .solo::before,#end .solo::after{font-size:40px}
+.big-line{
+  font-family:var(--serif);
+  font-size:20px;font-weight:700;line-height:1.8;
+  color:var(--red);
+  margin:6px 0 26px;
+  letter-spacing:.02em;
+}
+.calls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:8px}
+.call{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:13px 6px;text-align:center;
+  box-shadow:0 3px 0 rgba(216,199,176,.5);
+}
+.call b{display:block;font-family:var(--serif);font-size:17px;color:var(--red);letter-spacing:.02em}
+.call span{display:block;font-size:10.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+
+footer{
+  padding:30px 26px 46px;text-align:center;
+  border-top:1px dashed rgba(120,100,80,.16);
+  margin-top:34px;
+}
+footer p{
+  font-size:10.5px;color:#9C8B77;
+  line-height:2.15;letter-spacing:.08em;
+}
+
+/* ============ 情绪装饰 ============ */
+.bleed{
+  position:absolute;right:-56px;top:-16px;
+  width:250px;height:360px;
+  pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(38% 26% at 46% 18%, rgba(126,54,48,.14), rgba(126,54,48,0) 72%),
+    radial-gradient(26% 18% at 74% 46%, rgba(108,52,50,.10), rgba(108,52,50,0) 74%),
+    radial-gradient(44% 22% at 40% 74%, rgba(98,48,46,.08), rgba(98,48,46,0) 76%);
+  filter:blur(13px);
+}
+.bruise{position:relative}
+.bruise::before{
+  content:"";position:absolute;left:-24px;top:-30px;
+  width:236px;height:146px;z-index:-1;
+  background:
+    radial-gradient(46% 58% at 24% 42%, rgba(74,108,152,.46), rgba(74,108,152,0) 72%),
+    radial-gradient(42% 54% at 68% 64%, rgba(112,74,138,.40), rgba(112,74,138,0) 74%);
+  filter:blur(12px);opacity:.9;border-radius:50%;
+}
+.orange{
+  position:absolute;pointer-events:none;z-index:-1;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,
+      #FFE9C6 0 22%,
+      #F8C68F 55%,
+      #EFA964 82%,
+      #DF8B45 100%);
+  filter:blur(2px);
+}
+.o1{width:132px;height:132px;right:-30px;top:6px;opacity:.34}
+.o2{width:78px;height:78px;left:-26px;bottom:-4px;opacity:.24}
+
+@media (max-width:360px){
+  #cover h1{font-size:38px}
+  .solo{font-size:23px}
+  .chap h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="page">
+
+  <!-- ===== 封面 ===== -->
+  <section id="cover">
+    <h1 class="rv d1">“开玩笑<em>而已</em>”</h1>
+    <div class="sub rv d2">这句话，我听了三年</div>
+
+    <div class="stage rv d3">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RiAubCWFqonkarxRDlLcdZtJn7h" alt="高中教室后排，独自坐着的女生">
+    </div>
+
+    <div class="scroll-hint rv d4"><span>︿</span></div>
+  </section>
+
+  <!-- ===== 第一幕 ===== -->
+  <section class="chap">
+    <div class="bleed" aria-hidden="true"></div>
+    <h2 class="rv">高一那年，<br>她弄丢了一样东西</h2>
+  </section>
+  <section class="txt">
+    <p class="rv">她有过一个很好的朋友。同一张桌，同一把伞，同一个秘密。她以为那是高中三年最牢的一根绳子。</p>
+    <p class="rv">转折是从一条传言开始的。班里开始有人说，小安在背后讲谁的坏话。<span class="hl">她被移出了那个五个人的群，没人告诉她为什么。</span></p>
+    <p class="rv">后来是“玩笑”。日记被“不小心”翻开，某一页当众念了出来，笑成一团。水杯里出现过粉笔灰。书包在体育课后不见了，第二天出现在垃圾桶旁边。</p>
+    <p class="rv">她去找过老师。老师叹了口气：“同学之间闹着玩，你别这么敏感。”</p>
+
+    <div class="solo rv">“我又没被打。”<small>——毕业那天，有人问她高中怎么样</small></div>
+
+    <p class="rv bruise">可她身上，一块淤青都没有。所以她一度以为，自己没有资格难过。</p>
+    <p class="rv soft">于是她学会了一件事：不要说，不要信，不要把自己交出去。</p>
+  </section>
+
+  <!-- ===== 第二幕 ===== -->
+  <section class="chap">
+    <h2 class="rv">大一开学，<br>她决定不说话了</h2>
+  </section>
+  <section class="txt">
+    <div class="chat rv">
+      <div class="msg"><div class="av av-lin"></div>
+        <div><span class="nm">琳琳</span><div class="bub">一起点奶茶吗？我要凑满减！</div></div></div>
+      <div class="msg right"><div class="av av-an"></div>
+        <div><span class="nm">小安</span><div class="bub">不用了，谢谢</div></div></div>
+      <div class="msg"><div class="av av-wanzi"></div>
+        <div><span class="nm">丸子</span><div class="bub">上号？三缺一</div></div></div>
+      <div class="msg right"><div class="av av-an"></div>
+        <div><span class="nm">小安</span><div class="bub">我不会</div></div></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact rv"><b>01</b><span>错开饭点。等宿舍空了，她才下楼，一个人吃泡面。</span></div>
+      <div class="fact rv d1"><b>02</b><span>总是最后一个回宿舍。洗漱完直接上床，床帘拉到底。</span></div>
+      <div class="fact rv d2"><b>03</b><span>班级群 99+ 的消息，她一条都没回过。</span></div>
+    </div>
+
+    <p class="rv" style="margin-top:22px">她不是不喜欢她们。</p>
+    <p class="rv"><span class="hl">她是怕再一次，被当成一个“可以开玩笑的人”。</span></p>
+    <p class="rv soft">那一学期，她跟室友说过的话，加起来不超过五十句。</p>
+  </section>
+
+  <!-- ===== 第三幕 ===== -->
+  <section class="chap">
+    <div class="orange o1" aria-hidden="true"></div>
+    <div class="orange o2" aria-hidden="true"></div>
+    <h2 class="rv">一瓣橘子</h2>
+  </section>
+  <section class="txt">
+    <p class="rv">小知注意到一些别人没注意的事。</p>
+    <div class="facts">
+      <div class="fact rv"><b>·</b><span>有人从背后拍她肩膀，她会整个人弹一下。</span></div>
+      <div class="fact rv d1"><b>·</b><span>说“不用了谢谢”的时候，她永远低着头。</span></div>
+      <div class="fact rv d2"><b>·</b><span>她的手机屏幕，凌晨两点还亮着。</span></div>
+    </div>
+
+    <p class="rv" style="margin-top:24px">那天晚上，小知剥了个橘子，掰下一瓣，放在她床沿上。</p>
+
+    <div class="chat rv">
+      <div class="msg"><div class="av av-zhi"></div>
+        <div><span class="nm">小知</span><div class="bub">不想说话就不说</div></div></div>
+      <div class="msg cont"><div class="av av-zhi"></div>
+        <div><div class="bub">我在这儿，随时</div></div></div>
+    </div>
+
+    <p class="rv">没有追问，没有“你怎么这么孤僻”，也没有“我们都是朋友”。</p>
+    <p class="rv">她说，就是那一瓣橘子，让她的床帘拉开了一条缝。</p>
+  </section>
+
+  <!-- ===== 第四幕 ===== -->
+  <section class="chap">
+    <h2 class="rv">三个人，<br>慢慢把她捞上来</h2>
+  </section>
+  <section class="txt">
+    <p class="rv">丸子的方式最笨——她直接把小安加进队伍：“你不用说话，跟着我走就行。”</p>
+    <p class="rv">后来每周五成了固定节目。小安从“我不会”，变成了“再来一把”。</p>
+
+    <div class="chat rv">
+      <div class="msg"><div class="av av-wanzi"></div>
+        <div><span class="nm">丸子</span><div class="bub">你走我后面，血我替你扛</div></div></div>
+    </div>
+
+    <p class="rv" style="margin-top:26px">琳琳的方式比较狼狈。</p>
+    <p class="rv">某天她脱口而出一句：“小安你是不是不太喜欢我们啊。”那天晚上，小知把她拉到楼道聊了十分钟。</p>
+    <p class="rv">第二天早上，小安枕头边多了一张便利贴——</p>
+
+    <div class="solo rv" style="font-size:18px;line-height:1.9;padding:30px 16px">“对不起。<br>我以前也说过‘你别这么敏感’，<br>那句话很混蛋。<br><span style="font-size:13px;font-family:var(--sans);color:var(--sub)">——琳”</span></div>
+
+    <p class="rv">期末最后一晚，四个人挤在一张四寸蛋糕前。小安被塞了最大的一块。</p>
+    <p class="rv soft">然后熄灯了，谁都没睡。上铺伸下来一只手，递了张纸。</p>
+  </section>
+
+  <!-- ===== 第五幕 普法 ===== -->
+  <section id="law">
+    <div class="chap" style="padding-top:0">
+      <h2 class="rv">学期末那晚，<br>小知的普法小抄</h2>
+    </div>
+
+    <div class="note rv">小知不是学法的。她只是自己喜欢——手机备忘录里存着几十条法条截图，刷到普法博主能连看半小时。这张纸，她抄了三个晚上。<br><span style="color:#8FA39C;font-size:12.5px">轻触卡片，展开法条。</span></div>
+
+    <div class="txt" style="padding-top:18px">
+
+      <details class="law rv">
+        <summary>
+          <span class="idx">01</span>
+          <span class="ttl">不是只有挨打，才叫欺凌</span>
+          <span class="one-liner">起外号、当众羞辱、集体孤立、传谣、P图群嘲，都算。</span>
+        </summary>
+        <div class="body">
+          <p>学生之间，蓄意或恶意通过肢体、语言、网络等手段，造成他人人身、财产损害或者精神损害的，属于学生欺凌。</p>
+          <p>“我没动手”不是免责理由——<strong>社交孤立和语言羞辱，同样在法律的射程内。</strong></p>
+          <span class="src">依据：学生欺凌的法定界定与防治要求，见《未成年人保护法》第三十九条的欺凌防控体系</span>
+        </div>
+      </details>
+
+      <details class="law rv d1">
+        <summary>
+          <span class="idx">02</span>
+          <span class="ttl">学校不是“和事佬”，是法定责任人</span>
+          <span class="one-liner">老师说“你别敏感”，本身就是失职。</span>
+        </summary>
+        <div class="body">
+          <p>《未成年人保护法》第三十九条：学校应当建立学生欺凌防控工作制度；对学生欺凌行为应当<strong>立即制止</strong>，通知双方父母或其他监护人参与认定和处理，并及时给予心理辅导、教育和引导。</p>
+          <p>对严重的欺凌行为，学校<strong>不得隐瞒</strong>，应当及时向公安机关、教育行政部门报告，并配合依法处理。</p>
+          <p>学校违反规定、明知严重欺凌而不报告不处置的，责令改正，并对直接负责的主管人员和其他直接责任人员依法给予处分。</p>
+          <span class="src">《中华人民共和国未成年人保护法》第三十九条；新修订《治安管理处罚法》第六十条第二款</span>
+        </div>
+      </details>
+
+      <details class="law rv d2">
+        <summary>
+          <span class="idx">03</span>
+          <span class="ttl">“他还是个孩子”，不再是挡箭牌</span>
+          <span class="one-liner">2026 年 1 月 1 日起，学生欺凌被单独列为违法行为。</span>
+        </summary>
+        <div class="body">
+          <p>新修订的《治安管理处罚法》第六十条首次明确：以殴打、侮辱、恐吓等方式实施学生欺凌，违反治安管理的，公安机关应当依法给予治安管理处罚、采取相应矫治教育措施。</p>
+          <p><strong>拘留年龄也调整了：</strong>已满 14 不满 16 周岁，一年内两次以上违反治安管理，或初次违法但情节严重、影响恶劣的，可以依法执行行政拘留；已满 16 不满 18 周岁，初次违法但情节严重、影响恶劣的，同样可以执行行政拘留。</p>
+          <p>因年龄不予处罚或不执行拘留的，也要依法采取矫治教育措施——警示教育、心理干预、专门学校矫治等，并追究监护人管教责任。</p>
+          <span class="src">新修订《治安管理处罚法》第六十条，2026 年 1 月 1 日起施行</span>
+        </div>
+      </details>
+
+      <details class="law rv d3">
+        <summary>
+          <span class="idx">04</span>
+          <span class="ttl">骂人、传谣、P图，也要赔</span>
+          <span class="one-liner">名誉权、肖像权、人格尊严，一句“开玩笑”抹不掉。</span>
+        </summary>
+        <div class="body">
+          <p>《民法典》保护民事主体的名誉权、肖像权和人格尊严，任何组织或者个人不得侵害。</p>
+          <p>未成年人造成他人损害的，由<strong>监护人承担侵权责任</strong>；本人有财产的，从本人财产中支付。</p>
+          <p>学生在校期间受到人身损害，学校未尽到教育、管理职责的，应当承担侵权责任。高中生属于限制民事行为能力人，适用第一千二百条；若是校外第三人动手，学校未尽管理职责的还要承担相应补充责任。</p>
+          <span class="src">《民法典》第九百九十条、第一千一百八十八条、第一千二百条、第一千二百零一条</span>
+        </div>
+      </details>
+
+      <details class="law rv d4">
+        <summary>
+          <span class="idx">05</span>
+          <span class="ttl">严重了，是犯罪</span>
+          <span class="one-liner">年龄不是免刑通行证。</span>
+        </summary>
+        <div class="body">
+          <p>殴打他人致轻伤以上，可能构成<strong>故意伤害罪</strong>；公然侮辱他人、情节严重，可能构成<strong>侮辱罪</strong>；随意殴打、辱骂、恐吓他人，情节恶劣、破坏社会秩序的，可能构成<strong>寻衅滋事罪</strong>。</p>
+          <p>已满 12 不满 14 周岁，犯故意杀人、故意伤害罪，致人死亡或以特别残忍手段致人重伤造成严重残疾、情节恶劣，经最高人民检察院核准追诉的，应当负刑事责任。</p>
+          <span class="src">《刑法》第二百三十四条、第二百四十六条、第二百九十三条、第十七条</span>
+        </div>
+      </details>
+
+      <details class="law rv">
+        <summary>
+          <span class="idx">06</span>
+          <span class="ttl">真的遇上了，记住五个动作</span>
+          <span class="one-liner">别删记录，别自己扛。</span>
+        </summary>
+        <div class="body">
+          <div class="acts5">
+            <div><span>1</span><em style="font-style:normal">说出去。老师、辅导员、家长，任何一个人都行。</em></div>
+            <div><span>2</span><em style="font-style:normal">留证据。聊天记录、截图、录音、就医记录，别急着删。</em></div>
+            <div><span>3</span><em style="font-style:normal">报警。110，情节严重的直接报，不必等学校“处理”。</em></div>
+            <div><span>4</span><em style="font-style:normal">找法律帮助。12348 公共法律服务热线。</em></div>
+            <div><span>5</span><em style="font-style:normal">找心理支持。12355 青少年服务台，学校心理咨询中心也免费。</em></div>
+          </div>
+          <span class="src">各地热线号码以当地公布为准</span>
+        </div>
+      </details>
+
+      <details class="law rv d1">
+        <summary>
+          <span class="idx">07</span>
+          <span class="ttl">旁观者，也是参与者</span>
+          <span class="one-liner">不围观、不起哄、不转发。</span>
+        </summary>
+        <div class="body">
+          <p>跟着笑的每一声，都是在给欺凌者发许可证。</p>
+          <p>多问一句“你还好吗”，把视频和截图交给老师，就是最有效的制止。<strong>你不需要当英雄，你只需要不当帮凶。</strong></p>
+          <span class="src">欺凌防治中的旁观者责任，亦为学校防控制度的组成部分</span>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ===== 结尾 ===== -->
+  <section id="end">
+    <div class="solo rv" style="font-size:17px;line-height:1.95;padding:22px 10px">小安后来把手机里存了三年的<br>那段聊天记录截图，删了。<br><br>“我一直以为是我太软，是我活该。<br>原来不是。”<span style="font-size:13px;display:block;margin-top:14px;font-family:var(--sans);font-weight:400;color:var(--sub)">原来只是——没有人告诉她，那不是她的错，而且那是违法的。</span></div>
+
+    <div class="big-line rv d1">你可以不原谅，<br>但你不必独自承受。</div>
+
+    <div class="calls rv d2">
+      <div class="call"><b>110</b><span>报警</span></div>
+      <div class="call"><b>12348</b><span>公共法律服务</span></div>
+      <div class="call"><b>12355</b><span>青少年服务台</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本故事为虚构演绎<br>人物与情节均为普法设定<br>如有雷同纯属巧合<br>所引法条以现行有效版本为准<br>个案请咨询专业法律人士<br>期末快乐，好好睡觉。</p>
+  </footer>
+
+</div>
+
+<script>
+/* 进度条 */
+var bar = document.getElementById('bar');
+function onScroll(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  bar.style.width = p + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* 滚动淡入 */
+var items = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  items.forEach(function(el){ io.observe(el); });
+} else {
+  items.forEach(function(el){ el.classList.add('in'); });
+}
+
+/* 同一时间只展开一张法条卡，避免列表过长 */
+var laws = document.querySelectorAll('details.law');
+laws.forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if (d.open){
+      laws.forEach(function(o){ if (o !== d) o.open = false; });
+      setTimeout(function(){
+        var r = d.getBoundingClientRect();
+        if (r.top < 0){
+          window.scrollTo({top: window.scrollY + r.top - 60, behavior:'smooth'});
+        }
+      }, 60);
+    }
+  });
+});
+</script>
+</body>
+</html>
